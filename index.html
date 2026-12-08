@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Moonshot</title>
+<meta name="claude:search" content="App de treino de musculação com oito semanas de programa, cinco treinos de 45 minutos e dois dias atléticos. A pessoa escolhe a semana, abre o treino, marca cada exercício como feito e anota as cargas. Visual escuro de app de academia, com acento azul claro.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -357,45 +358,43 @@ var WEEKS=[
 ];
 
 var DAYS={
- seg:{name:"Superior A",focus:"costas pesado",cardio:"caminhada inclinada 15–20 min",cd:"10–12% de inclinação, 5–5,5 km/h, sem segurar no corrimão",warm:"trunk",items:[
-  {name:"Barra fixa com carga",tag:"âncora",s:4,r:"5–7",L:1,note:"Descanso 3 min. Progressão: comece com 2,5–5 kg no cinto. Quando fizer 4 × 7, sobe 1,25–2,5 kg."},
-  {name:"Supino inclinado com halteres, banco a 30°",s:3,r:"6–10"},
-  {name:"Remada na máquina com apoio no peito",s:3,r:"8–10",L:1},
-  {name:"Crucifixo no cabo",s:2,r:"10–15",T:1},
-  {name:"Elevação lateral na máquina",s:4,r:"10–15",L:1,T:1,D:1},
-  {name:"Tríceps acima da cabeça no cabo",tag:"bi-set",s:4,r:"12–15",T:1,note:"Bi-set com o próximo: faz este e emenda na rosca martelo, sem descanso. Descanso de 60–90 s depois da dupla."},
-  {name:"Rosca martelo na corda",tag:"bi-set",s:4,r:"12–15",T:1,note:"Mesma estação de cabo. Pega bíceps e antebraço. Da semana 4 em diante, a última volta dos dois é com redução de carga (tira ~30% e continua)."}]},
- ter:{name:"Pernas A",focus:"quadríceps",cardio:"bike leve 15 min",warm:"bike",items:[
-  {name:"Leg press ou hack",s:4,r:"6–10",J:1,note:"Sem travar o joelho."},
-  {name:"Búlgaro no Smith",s:3,r:"8–10 por perna",J:1,note:"Só se o joelho estiver estável. Senão, leg press com uma perna."},
-  {name:"Cadeira extensora",s:3,r:"10–15",J:1,note:"Comece pela perna lesionada. Não trave no final."},
-  {name:"Flexora sentada",s:3,r:"8–12",T:1,note:"A melhor para posterior de coxa segundo os estudos."},
-  {name:"Panturrilha em pé",s:4,r:"8–12",T:1,note:"Pausa de 1 s embaixo."},
-  {name:"Abdominal no cabo",s:3,r:"10–15",T:1}]},
- qua:{name:"Ombros e braços",focus:"",cardio:"caminhada inclinada 15–20 min",cd:"10–12% de inclinação, 5–5,5 km/h, sem segurar no corrimão",warm:"trunk",items:[
-  {name:"Desenvolvimento na máquina",s:3,r:"6–10",note:"Primeiro do dia: é onde dá para pôr mais carga."},
-  {name:"Elevação lateral na máquina",s:5,r:"10–15",L:1,T:1,D:1,note:"5 séries: entrou no lugar da elevação lateral com halteres que fechava o treino."},
-  {name:"Elevação frontal no cabo, um braço por vez",s:3,r:"10–15",T:1,note:"De costas para a polia baixa, cabo passando entre as pernas. Sobe até a linha do ombro. O cabo puxa o braço para trás, então o ombro da frente trabalha esticado."},
-  {name:"Crucifixo inverso na máquina",s:3,r:"12–20",T:1,D:1},
-  {name:"Rosca inclinada com halteres",s:3,r:"8–12",note:"Banco a 45°, braço solto para trás. É a rosca que mais estica o bíceps."},
-  {name:"Tríceps acima da cabeça no cabo",s:3,r:"8–12",T:1},
-  {name:"Rosca inversa com barra W",tag:"bi-set",s:2,r:"12–15",T:1,note:"Palma virada para baixo: bíceps e antebraço juntos. Bi-set com o próximo, sem descanso entre os dois. Descanso de 60–90 s depois da dupla."},
-  {name:"Tríceps na polia",tag:"bi-set",s:2,r:"10–15",T:1,note:"Na última volta, tira ~30% da carga nos dois e vai até não sair mais nenhuma."}]},
- qui:{name:"Superior B",focus:"largura das costas",cardio:"caminhada inclinada 15–20 min",cd:"10–12% de inclinação, 5–5,5 km/h, sem segurar no corrimão",warm:"trunk",items:[
-  {name:"Barra fixa só com o peso do corpo",s:2,r:"máximo",L:1,note:"Deixe 1 repetição sobrando."},
-  {name:"Puxada na frente",s:3,r:"10–12",L:1,T:1,note:"Pegada que não incomoda o ombro."},
-  {name:"Supino inclinado na máquina",s:3,r:"8–12",T:1},
-  {name:"Remada baixa no cabo, pegada neutra",s:3,r:"10–12",L:1,T:1},
-  {name:"Pullover no cabo",s:2,r:"12–15",L:1,T:1},
-  {name:"Paralelas",s:2,r:"8–12"},
-  {name:"Elevação lateral no cabo",s:3,r:"12–15",L:1,T:1}]},
- sex:{name:"Pernas B",focus:"posterior e glúteo",cardio:"bike leve 15 min",warm:"bike",items:[
-  {name:"Stiff com barra",s:3,r:"6–10",J:1,note:"Descida de 3 s. Também é o melhor exercício de flexibilidade."},
-  {name:"Hip thrust",s:3,r:"8–12",J:1},
-  {name:"Cadeira flexora sentada",s:3,r:"10–12",T:1},
-  {name:"Hack ou leg press",s:3,r:"10–15",J:1},
-  {name:"Panturrilha sentado",s:3,r:"12–15",T:1},
-  {name:"Elevação de pernas pendurado",s:3,r:"10–15"}]}
+ seg:{name:"Superior A",focus:"costas pesado",cardio:"caminhada inclinada 45 min",cd:"10–12% de inclinação, 5–5,5 km/h, ritmo de conversa, sem segurar no corrimão",warm:"trunk",items:[
+  {name:"Barra fixa com carga",tag:"alternado",s:4,r:"5–7",L:1,k:1,note:"Alterna com o supino: barra, 90 s, supino, 90 s, de novo a barra. Progressão: comece com 2,5–5 kg no cinto. Quando fizer 4 × 7, sobe 1,25–2,5 kg."},
+  {name:"Supino inclinado com halteres, banco a 30°",tag:"alternado",s:3,r:"6–10",k:2,note:"Entre as séries de barra. Na 4ª volta, só a barra."},
+  {name:"Remada na máquina com apoio no peito",tag:"alternado",s:3,r:"8–10",L:1,k:3,note:"Alterna com a elevação lateral, 60 s entre um e outro. Na 4ª volta, só a lateral."},
+  {name:"Elevação lateral na máquina",tag:"alternado",s:4,r:"10–15",L:1,T:1,D:1,k:5},
+  {name:"Tríceps acima da cabeça no cabo",tag:"bi-set",s:3,r:"12–15",T:1,k:6,note:"Bi-set com o próximo: faz este e emenda na rosca martelo, sem descanso. Descanso de 60 s depois da dupla."},
+  {name:"Rosca martelo na corda",tag:"bi-set",s:3,r:"12–15",T:1,k:7,note:"Mesma estação de cabo. Pega bíceps e antebraço. Da semana 4 em diante, a última volta dos dois é com redução de carga (tira ~30% e continua)."}]},
+ ter:{name:"Pernas A",focus:"quadríceps",cardio:"bike leve 45 min",cd:"ritmo de conversa",warm:"bike",items:[
+  {name:"Leg press ou hack",tag:"alternado",s:4,r:"6–10",J:1,k:1,note:"Sem travar o joelho. Alterna com a panturrilha, 90 s entre um e outro."},
+  {name:"Panturrilha em pé",tag:"alternado",s:4,r:"8–12",T:1,k:5,note:"Pausa de 1 s embaixo."},
+  {name:"Cadeira extensora",tag:"bi-set",s:3,r:"10–15",J:1,k:3,note:"Comece pela perna lesionada. Não trave no final. Bi-set com a flexora: emenda sem descanso, 60 s depois da dupla."},
+  {name:"Flexora sentada",tag:"bi-set",s:3,r:"8–12",T:1,k:4,note:"A melhor para posterior de coxa segundo os estudos."},
+  {name:"Búlgaro no Smith",s:2,r:"8–10 por perna",J:1,k:2,note:"Só se o joelho estiver estável. Senão, leg press com uma perna."},
+  {name:"Abdominal no cabo",s:3,r:"10–15",T:1,k:6,note:"Descanso de 45 s."}]},
+ qua:{name:"Ombros e braços",focus:"",cardio:"caminhada inclinada 45 min",cd:"10–12% de inclinação, 5–5,5 km/h, ritmo de conversa, sem segurar no corrimão",warm:"trunk",items:[
+  {name:"Desenvolvimento na máquina",s:3,r:"6–10",k:1,note:"Primeiro do dia: é onde dá para pôr mais carga. Descanso de 2 min."},
+  {name:"Elevação lateral na máquina",tag:"alternado",s:5,r:"10–15",L:1,T:1,D:1,k:2,note:"Alterna com o crucifixo inverso, 60 s entre um e outro. Nas 2 últimas voltas, só a lateral."},
+  {name:"Crucifixo inverso na máquina",tag:"alternado",s:3,r:"12–20",T:1,D:1,k:4},
+  {name:"Rosca inclinada com halteres",tag:"alternado",s:3,r:"8–12",k:5,note:"Banco a 45°, braço solto para trás. É a rosca que mais estica o bíceps. Alterna com o tríceps, 60 s entre um e outro."},
+  {name:"Tríceps acima da cabeça no cabo",tag:"alternado",s:3,r:"8–12",T:1,k:6},
+  {name:"Elevação frontal no cabo, um braço por vez",tag:"bi-set",s:2,r:"10–15",T:1,k:3,note:"De costas para a polia baixa, cabo passando entre as pernas. Sobe até a linha do ombro. Bi-set com a rosca inversa: emenda sem descanso, 60 s depois da dupla."},
+  {name:"Rosca inversa com barra W",tag:"bi-set",s:2,r:"12–15",T:1,k:7,note:"Palma virada para baixo: bíceps e antebraço juntos. Na última volta, tira ~30% da carga e vai até não sair mais nenhuma."}]},
+ qui:{name:"Superior B",focus:"largura das costas",cardio:"caminhada inclinada 45 min",cd:"10–12% de inclinação, 5–5,5 km/h, ritmo de conversa, sem segurar no corrimão",warm:"trunk",items:[
+  {name:"Barra fixa só com o peso do corpo",tag:"alternado",s:2,r:"máximo",L:1,k:1,note:"Deixe 1 repetição sobrando. Alterna com o supino, 90 s entre um e outro. Na 3ª volta, só o supino."},
+  {name:"Supino inclinado na máquina",tag:"alternado",s:3,r:"8–12",T:1,k:3},
+  {name:"Puxada na frente",tag:"alternado",s:3,r:"10–12",L:1,T:1,k:2,note:"Pegada que não incomoda o ombro. Alterna com a elevação lateral, 60 s entre um e outro."},
+  {name:"Elevação lateral no cabo",tag:"alternado",s:3,r:"12–15",L:1,T:1,k:7},
+  {name:"Remada baixa no cabo, pegada neutra",tag:"alternado",s:3,r:"10–12",L:1,T:1,k:4,note:"Alterna com as paralelas, 60–90 s entre um e outro. Na 3ª volta, só a remada."},
+  {name:"Paralelas",tag:"alternado",s:2,r:"8–12",k:6},
+  {name:"Pullover no cabo",s:2,r:"12–15",L:1,T:1,k:5,note:"Descanso de 60 s."}]},
+ sex:{name:"Pernas B",focus:"posterior e glúteo",cardio:"bike leve 45 min",cd:"ritmo de conversa",warm:"bike",items:[
+  {name:"Stiff com barra",tag:"alternado",s:3,r:"6–10",J:1,k:1,note:"Descida de 3 s. Também é o melhor exercício de flexibilidade. Alterna com a panturrilha, 90 s entre um e outro."},
+  {name:"Panturrilha sentado",tag:"alternado",s:3,r:"12–15",T:1,k:5},
+  {name:"Hip thrust",s:3,r:"8–12",J:1,k:2,note:"Descanso de 90 s."},
+  {name:"Cadeira flexora sentada",tag:"alternado",s:3,r:"10–12",T:1,k:3,note:"Alterna com a elevação de pernas, 60 s entre um e outro."},
+  {name:"Elevação de pernas pendurado",tag:"alternado",s:3,r:"10–15",k:6},
+  {name:"Hack ou leg press",s:3,r:"10–15",J:1,k:4,note:"Descanso de 90 s."}]}
 };
 var SAB=[
  {name:"Desafio: 40 barras no menor tempo",tag:"desafio",s:1,r:"40 no total",L:1,k:17,f:"min",note:"Só com o peso do corpo. Quantas séries precisar, descanso livre, cronômetro rodando do início ao fim. Anota o tempo e tenta bater na semana seguinte. Na S5, semana leve: 20 barras, sem cronômetro."},
@@ -406,13 +405,13 @@ var SAB=[
 ];
 var TESTE={name:"Teste: barra máxima",tag:"teste",s:1,r:"máximo",k:16,f:"reps",note:"Antes do desafio. 1 série com o peso do corpo, até não sair mais nenhuma, subindo até o queixo passar da barra. Anota as repetições: na S8 você refaz e compara com a S2."};
 var FLEX=[
- {name:"Posterior de coxa deitado, com faixa ou toalha",s:3,r:"30 s cada perna"},
- {name:"Flexor do quadril, ajoelhado",s:2,r:"30 s cada lado"},
- {name:"Glúteo em \"4\", deitado",s:2,r:"30 s cada lado"},
- {name:"Pendurado na barra (dorsal e ombro)",s:2,r:"30 s"},
- {name:"Extensão do joelho com calcanhar apoiado, perna relaxada",s:2,r:"1 min",note:"Para chegar à cirurgia com o joelho esticando por completo."}
+ {name:"Posterior de coxa deitado, com faixa ou toalha",s:2,r:"30 s cada perna"},
+ {name:"Flexor do quadril, ajoelhado",s:1,r:"30 s cada lado"},
+ {name:"Glúteo em \"4\", deitado",s:1,r:"30 s cada lado"},
+ {name:"Pendurado na barra (dorsal e ombro)",s:1,r:"30 s"},
+ {name:"Extensão do joelho com calcanhar apoiado, perna relaxada",s:1,r:"1 min",note:"Para chegar à cirurgia com o joelho esticando por completo."}
 ];
-var VOL=[["Ombro lateral","~18",18],["Costas","~21",20],["Peito","~15",15],["Bíceps","12–14",14],["Tríceps","15–17",17],["Quadríceps","10–13",13],["Posterior de coxa","10–13",13]];
+var VOL=[["Ombro lateral","~18",18],["Costas","~21",20],["Peito","~13",13],["Bíceps","11–13",13],["Tríceps","12–14",14],["Quadríceps","9–12",12],["Posterior de coxa","10–13",13]];
 
 /* ---------- estado ---------- */
 var week=1;
@@ -504,7 +503,7 @@ function banner(w){
    '<p class="int">Intensidade: '+W.i+'</p>'+(p?'<div class="pills">'+p+'</div>':'')+(extra?'<p class="small">'+extra+'</p>':'')+'</section>';
 }
 function warmup(kind){
-  var t=kind==="trunk"?"5 min de bike. Depois, 2 × 15 de rotação externa no cabo.":"5 min de bike.";
+  var t=kind==="trunk"?"3 min de bike. Depois, 2 × 15 de rotação externa no cabo.":"5 min de bike.";
   return '<div class="warm"><span>Aquecimento</span>'+t+'</div>';
 }
 function dayHead(day,i,sub){
@@ -525,11 +524,11 @@ function viewVisao(){
   h+='<section class="intro">'+
    '<button type="button" class="pillbtn" data-act="pick" aria-expanded="false" aria-controls="wkpick">Semana '+week+' · '+WEEKS[week-1].f+'<span class="chev" aria-hidden="true">&rsaquo;</span></button>'+
    '<div class="wkpick" id="wkpick" hidden>'+pick+'</div>'+
-   '<div class="kpis"><div><b>5x</b><span>por semana</span></div><div><b>8</b><span>semanas</span></div><div><b>60–75</b><span>minutos</span></div></div></section>';
+   '<div class="kpis"><div><b>5x</b><span>por semana</span></div><div><b>8</b><span>semanas</span></div><div><b>45 + 45</b><span>treino + aeróbico</span></div></div></section>';
   h+='<div class="vtabs" role="group" aria-label="Visão"><button type="button" data-vt="geral" aria-pressed="'+(vtab==="geral")+'">Visão geral</button><button type="button" data-vt="dias" aria-pressed="'+(vtab==="dias")+'">Dias</button></div>';
   h+='<div class="days">';
     DAYKEYS.forEach(function(k){
-      var d=DAYS[k],sub,dur=d?"60–75 min":DUR[k];
+      var d=DAYS[k],sub,dur=d?"45 min + 45 de aeróbico":DUR[k];
       if(d){sub=(d.focus?d.focus+" · ":"")+"Aeróbico: "+d.cardio}
       else if(k==="sab"){sub="Desafio de barra, paralelas, abdômen e cardio"}
       else{sub="Tiros na bike"}
@@ -537,7 +536,7 @@ function viewVisao(){
       h+='<a class="drow'+(ok?' isdone':'')+'" href="#'+k+'"><span class="sq'+(ok?' ok':'')+'">'+(ok?'<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-label="Feito"><path d="M5 12.5l4.5 4.5L19 7"/></svg>':'<span class="ab">'+num+'</span>')+'</span><span class="dt"><span class="dn">'+dayName(k)+'</span><span class="dm">'+(ok&&durTxt(sget(doneKey(week,k)))?'Feito em '+durTxt(sget(doneKey(week,k))):dur)+'</span><span class="ds">'+sub+'</span></span></a>';
     });
     h+='</div>';
-  h+='<div class="more"><a class="mrow" href="#flex"><b>Flexibilidade</b><span>10 min no fim de todo treino</span></a><a class="mrow" href="#regras"><b>Regras</b><span>Progressão, descanso, técnica, joelho</span></a></div>';
+  h+='<div class="more"><a class="mrow" href="#flex"><b>Flexibilidade</b><span>5 min no fim de todo treino</span></a><a class="mrow" href="#regras"><b>Regras</b><span>Progressão, descanso, técnica, joelho</span></a></div>';
   if(vtab==="geral"){
   h+='<section class="sect" id="periodo"><span class="label">Periodização</span><h2><span class="dim">Oito semanas,</span> quatro fases</h2>'+
    '<p class="lead">"Sobram X" quer dizer quantas repetições ainda caberiam antes da falha. Toque numa semana para usá-la.</p></section>';
@@ -573,8 +572,8 @@ function viewDay(day){
     h+='<article class="card ex exg"><div class="ex-head"><span class="no">'+pad(sabList.length+1)+'</span><h3 class="nm">Cardio em 3 aparelhos</h3></div><div class="ex-meta"><span class="sr">30 min</span><span class="tag mute">ritmo de conversa</span>'+(forte?'<span class="tag">últimos 5 min fortes</span>':'')+'</div>'+
      '<p class="note">10 min de bike, 10 de caminhada inclinada, 10 de elíptico. Troca de aparelho sem parar. '+(forte?'Nesta semana, os últimos 5 min fortes no elíptico.':'A partir da S3, os últimos 5 min fortes no elíptico.')+'</p>'+
      '<div class="log">'+exCheck(week,"sab",1,1,"Cardio em 3 aparelhos")+'</div></article>';
-    h+='<article class="card ex exg"><div class="ex-head"><span class="no">'+pad(sabList.length+2)+'</span><h3 class="nm">Mobilidade longa</h3></div><div class="ex-meta"><span class="sr">2 × ~20 min</span></div>'+
-     '<p class="note">Rotina de flexibilidade 2 vezes. Veja a aba <a class="gold" href="#flex">Flex</a>.</p>'+
+    h+='<article class="card ex exg"><div class="ex-head"><span class="no">'+pad(sabList.length+2)+'</span><h3 class="nm">Mobilidade longa</h3></div><div class="ex-meta"><span class="sr">~20 min</span></div>'+
+     '<p class="note">Rotina de flexibilidade 4 vezes. Veja a aba <a class="gold" href="#flex">Flex</a>.</p>'+
      '<div class="log">'+exCheck(week,"sab",2,2,"Mobilidade longa")+'</div></article></div>'+feitoBlock(day);
   }else{
     var T=tirosFor(week);
@@ -592,22 +591,23 @@ function viewDay(day){
 function viewRegras(){
   var R=[
    ["Progressão","Bateu o topo da faixa em todas as séries? Sobe a carga na semana seguinte."],
-   ["Descanso","2–3 min nos pesados. 60–90 s nos isolados."],
-   ["Aquecimento","5 min de bike. Nos dias de tronco, mais 2 × 15 de rotação externa no cabo."],
+   ["Descanso","90 s nos pesados. 60 s nos isolados. Alternado: um exercício, descansa, o outro, descansa, volta ao primeiro. Bi-set: emenda os dois sem descanso."],
+   ["Tempo","45 min de treino, com aquecimento e flexibilidade dentro. Depois, 45 min de aeróbico leve."],
+   ["Aquecimento","5 min: bike. Nos dias de tronco, 3 min de bike e 2 × 15 de rotação externa no cabo."],
    ["Descida","Desça sempre em 2–3 s, sentindo o músculo alongar. É na parte alongada que o músculo mais cresce."],
    ["Elevação lateral","Só até a linha do ombro, com o polegar levemente para cima."]
   ];
   var h='<section class="sect"><span class="label">Regras</span><h2><span class="dim">Poucas regras,</span> sempre valem</h2></section><div class="rules">';
   R.forEach(function(r,i){h+='<div class="card rule-i"><span class="k">'+pad(i+1)+'</span><h3>'+r[0]+'</h3><p>'+r[1]+'</p></div>'});
-  h+='<div class="card rule-i"><span class="k">06</span><h3>Técnica</h3><p>Só em máquina e cabo. Escolha uma das duas.</p><ul><li><b class="gold" style="font-weight:500">Parciais no alongado.</b> Ao falhar, faça mais 5–8 meias repetições na parte em que o músculo está esticado.</li><li><b class="gold" style="font-weight:500">Drop set.</b> Tire 25% da carga e continue até falhar.</li></ul></div>';
-  h+='<div class="card rule-i" style="border-color:rgba(255,106,92,.4)"><span class="k" style="color:var(--red)">07</span><h3>Joelho</h3><ul><li>Nos pesados de perna, sempre sobram pelo menos 2 repetições, em todas as semanas.</li><li>Nada de salto, giro ou mudança de direção.</li><li>Se o joelho falsear, inchar ou doer mais no dia seguinte, reduza 20% da carga.</li><li>Mostre esta parte ao ortopedista ou fisioterapeuta.</li><li>Quando o joelho for operado, perna e aeróbico mudam.</li></ul></div>';
+  h+='<div class="card rule-i"><span class="k">07</span><h3>Técnica</h3><p>Só em máquina e cabo. Escolha uma das duas.</p><ul><li><b class="gold" style="font-weight:500">Parciais no alongado.</b> Ao falhar, faça mais 5–8 meias repetições na parte em que o músculo está esticado.</li><li><b class="gold" style="font-weight:500">Drop set.</b> Tire 25% da carga e continue até falhar.</li></ul></div>';
+  h+='<div class="card rule-i" style="border-color:rgba(255,106,92,.4)"><span class="k" style="color:var(--red)">08</span><h3>Joelho</h3><ul><li>Nos pesados de perna, sempre sobram pelo menos 2 repetições, em todas as semanas.</li><li>Nada de salto, giro ou mudança de direção.</li><li>Se o joelho falsear, inchar ou doer mais no dia seguinte, reduza 20% da carga.</li><li>Mostre esta parte ao ortopedista ou fisioterapeuta.</li><li>Quando o joelho for operado, perna e aeróbico mudam.</li></ul></div>';
   h+='</div>';
   return h;
 }
 
 /* ---------- flex ---------- */
 function viewFlex(){
-  var h='<section class="sect"><span class="label">Flexibilidade</span><h2><span class="dim">Dez minutos</span> no fim de todo treino</h2>'+
+  var h='<section class="sect"><span class="label">Flexibilidade</span><h2><span class="dim">Cinco minutos</span> no fim de todo treino</h2>'+
    '<p class="lead">Trinta segundos por vez, repetidos quase todo dia, é o que funciona. Quem é mais encurtado melhora mais rápido.</p></section><div class="exs">';
   FLEX.forEach(function(it,ix){h+=exercise(it,ix,0,"flex",false)});
   h+='</div>'+clearBlock("flex","esta rotina");
