@@ -390,6 +390,15 @@ if(!sget("b1:mig17")){
   sset("b1:mig17","1");
 }
 
+/* ---------- ciclo novo: tira as marcações do ciclo anterior uma vez só; guarda cópia em "old1:" e mantém as cargas ---------- */
+if(!sget("b1:reset19")){
+  try{
+    var rk=[];for(var ri=0;ri<localStorage.length;ri++){var rn=localStorage.key(ri);if(rn&&(/^b1:s\d+:.*(:done|:ok|:c\d+)$/.test(rn)||rn==="b1:week"||rn==="b1:timer"))rk.push(rn)}
+    rk.forEach(function(k){localStorage.setItem("old1:"+k,localStorage.getItem(k));localStorage.removeItem(k)});
+    sset("b1:reset19","1");
+  }catch(e){}
+}
+
 /* ---------- estado ---------- */
 var week=1;
 try{var sw=parseInt(sget("b1:week"),10);if(sw>=1&&sw<=8)week=sw}catch(e){}
