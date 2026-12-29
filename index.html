@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Moonshot</title>
-<meta name="claude:search" content="App de treino de musculação com oito semanas de programa, cinco treinos principais e dois dias leves. A pessoa escolhe a semana, abre o treino, liga a chave de cada exercício feito e anota as cargas. Visual escuro e cinematográfico, com letras minúsculas em creme, etiquetas verdes e vazamentos de luz quentes.">
+<meta name="claude:search" content="App de treino de musculação no formato push, pull, legs: seis treinos por semana e um dia leve. A pessoa escolhe a semana, abre o treino, liga a chave de cada exercício feito e anota as cargas. Visual escuro e cinematográfico, com letras minúsculas em creme, etiquetas verdes e vazamentos de luz quentes.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b0d0b">
 <link rel="manifest" href="manifest.webmanifest">
@@ -259,6 +259,9 @@ h1,h2,h3,.nm,.dn,.mrow b,.ph .f,.opt .t,.tiros,.bl,.w8,.sets b,.btn,.pillbtn,.ba
 .dn,.ph .f,.opt .t,.nm,.mrow b,.sect h2{letter-spacing:-.04em}
 .up{text-transform:none}
 .tiros *{letter-spacing:-.035em}
+button.mrow{width:100%;background:transparent;border-width:0 0 1px;color:inherit;font:inherit;text-align:left;cursor:pointer}
+button.mrow b{white-space:nowrap}
+button.mrow span{margin-left:auto}
 </style>
 </head>
 <body>
@@ -267,9 +270,9 @@ h1,h2,h3,.nm,.dn,.mrow b,.ph .f,.opt .t,.tiros,.bl,.w8,.sets b,.btn,.pillbtn,.ba
   <div class="frame grain">
     <canvas class="leak" data-leak="hero" aria-hidden="true"></canvas>
     <div class="stage">
-      <span class="bl">Bloco 1</span>
+      <span class="bl">Bloco 2</span>
       <h1>Moonshot</h1>
-      <span class="w8">8 semanas</span>
+      <span class="w8">push pull legs</span>
     </div>
     <span class="tag lvl">Avançado</span>
   </div>
@@ -278,10 +281,6 @@ h1,h2,h3,.nm,.dn,.mrow b,.ph .f,.opt .t,.tiros,.bl,.w8,.sets b,.btn,.pillbtn,.ba
 <div class="wrap">
   <nav class="bar" aria-label="Seções">
     <a class="back" href="#visao" aria-label="Voltar para todos os treinos"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="backname">Moonshot</span></a>
-    <div class="weekrow" id="weekrow" hidden>
-      <div class="wks" id="wks" role="group" aria-label="Semana do bloco"></div>
-      <div class="wkline" id="wkline"></div>
-    </div>
     <div class="tabs" id="tabs"></div>
     <div class="prog" id="prog" aria-live="polite"><div class="prog-t" id="prog-t"></div><div class="prog-l"><i id="prog-i"></i></div></div>
   </nav>
@@ -289,7 +288,7 @@ h1,h2,h3,.nm,.dn,.mrow b,.ph .f,.opt .t,.tiros,.bl,.w8,.sets b,.btn,.pillbtn,.ba
   <main id="main"></main>
 
   <footer class="foot">
-    <p>Moonshot · Bloco 1 de 8 semanas</p>
+    <p>Moonshot · Bloco 2 · push, pull, legs</p>
   </footer>
 </div>
 <a id="cta" class="cta" href="#seg" hidden>Começar</a>
@@ -311,68 +310,60 @@ function sclear(prefix){
 
 /* ---------- dados ---------- */
 var PROGRAM="Moonshot";
-var TABS=[["visao","Visão"],["seg","Superior 1"],["ter","Pernas A"],["qua","Superior 2"],["sab","Abdômen"],["qui","Superior 3"],["sex","Pernas B"],["dom","Tiros"],["regras","Regras"],["flex","Flex"]];
-/* ordem dos treinos; os nomes internos ficam para manter cargas e marcações já salvas */
-var DAYKEYS=["seg","ter","qua","sab","qui","sex","dom"];
-var LONG={seg:"Segunda",ter:"Terça",qua:"Quarta",qui:"Quinta",sex:"Sexta",sab:"Sábado",dom:"Domingo"};
-var SHORT={seg:"Seg",ter:"Ter",qua:"Qua",qui:"Qui",sex:"Sex",sab:"Sáb",dom:"Dom"};
+var TABS=[["visao","Visão"],["push1","Push 1"],["pull1","Pull 1"],["legs1","Legs 1"],["push2","Push 2"],["pull2","Pull 2"],["legs2","Legs 2"],["leve","Leve"],["regras","Regras"],["flex","Flex"]];
+var DAYKEYS=["push1","pull1","legs1","push2","pull2","legs2","leve"];
 
-var WEEKS=[
- {f:"Adaptação",i:"sobram 2–3",t:"Aprender as cargas.",short:"sobram 2–3"},
- {f:"Acúmulo",i:"sobram 1–2",t:"",short:"sobram 1–2"},
- {f:"Acúmulo",i:"sobra 1",t:"",short:"sobra 1"},
- {f:"Intensificação",i:"sobram 0–1",t:"Última série dos isolados com técnica.",short:"sobram 0–1"},
- {f:"Descarga",i:"sobram 3",t:"Metade das séries, mesma carga.",short:"sobram 3"},
- {f:"Choque",i:"sobra 1",t:"+1 série em ombro lateral e costas.",short:"sobra 1"},
- {f:"Choque",i:"sobram 0–1",t:"+1 série nas prioridades + técnica.",short:"sobram 0–1"},
- {f:"Pico",i:"falha nos isolados",t:"Falha nos isolados + técnica. Depois, 1 semana leve e troca de programa.",short:"falha nos isolados"}
-];
-
+/* s séries, r repetições, k número fixo do exercício no dia (não reaproveitar), T última série até a falha,
+   J cuidado com o joelho, o de onde vem a carga do bloco 1 ("dia:número") */
+var RUN={pre:"Corrida leve na esteira",pd:"Ritmo de conversa, inclinação de 1%, passada curta. Sem tiros.",warm:"trunk"};
+var BIKE={pre:"Bike leve",pd:"Ritmo de conversa. Carga baixa e giro alto, para não cansar a perna antes do treino.",warm:"bike"};
 var DAYS={
- seg:{name:"Superior 1",focus:"costas e peito pesado",pre:"Corrida leve na esteira",pd:"Ritmo de conversa, inclinação de 1%, passada curta. Sem tiros.",warm:"trunk",items:[
-  {name:"Barra fixa com carga",s:4,r:"5–7",L:1,k:1,note:"Descanso de 90 s. Comece com 2,5–5 kg no cinto. Quando fizer 4 × 7, sobe 1,25–2,5 kg."},
-  {name:"Supino inclinado com halteres, banco a 30°",s:3,r:"6–10",k:2,note:"Descanso de 90 s."},
-  {name:"Remada na máquina com apoio no peito",s:3,r:"8–10",L:1,k:3,note:"Descanso de 75 s."},
-  {name:"Elevação lateral na máquina",s:4,r:"10–15",L:1,T:1,D:1,k:5,note:"Descanso de 45 s."},
-  {name:"Tríceps acima da cabeça no cabo",tag:"bi-set",s:3,r:"12–15",T:1,k:6,note:"Bi-set com o próximo, no mesmo cabo: faz este e emenda na rosca martelo, sem descanso. Descanso de 60 s depois da dupla."},
-  {name:"Rosca martelo na corda",tag:"bi-set",s:3,r:"12–15",T:1,k:7,note:"Mesmo cabo e mesma corda. Pega bíceps e antebraço. Da semana 4 em diante, a última volta dos dois é com redução de carga (tira ~30% e continua)."}]},
- ter:{name:"Pernas A",focus:"quadríceps",pre:"Bike leve",pd:"Ritmo de conversa. Carga baixa e giro alto, para não cansar a perna antes do treino.",warm:"bike",items:[
-  {name:"Leg press",tag:"bi-set",s:4,r:"6–10",J:1,k:1,note:"Sem travar o joelho. Bi-set com o próximo, sem sair do aparelho. Descanso de 90 s depois da dupla."},
-  {name:"Panturrilha no leg press",tag:"bi-set",s:4,r:"10–15",T:1,k:7,note:"No mesmo aparelho, só a ponta dos pés na plataforma. Joelho quase esticado, sem travar. Pausa de 1 s embaixo."},
-  {name:"Cadeira extensora",s:3,r:"10–15",J:1,k:3,note:"Comece pela perna lesionada. Não trave no final. Descanso de 60 s."},
-  {name:"Flexora sentada",s:3,r:"8–12",T:1,k:4,note:"A melhor para posterior de coxa segundo os estudos. Descanso de 60 s."},
-  {name:"Búlgaro no Smith",s:2,r:"8–10 por perna",J:1,k:2,note:"Só se o joelho estiver estável. Senão, leg press com uma perna. Descanso de 60 s."},
-  {name:"Abdominal no cabo",s:3,r:"10–15",T:1,k:6,note:"Descanso de 45 s."}]},
- qua:{name:"Superior 2",focus:"ombros e braços",pre:"Corrida leve na esteira",pd:"Ritmo de conversa, inclinação de 1%, passada curta. Sem tiros.",warm:"trunk",items:[
-  {name:"Desenvolvimento na máquina",s:3,r:"6–10",k:1,note:"Primeiro do dia: é onde dá para pôr mais carga. Descanso de 90 s."},
-  {name:"Puxada na frente",s:3,r:"10–12",T:1,k:8,note:"Pegada que não incomoda o ombro. Puxa com o cotovelo, não com a mão. Descanso de 60 s."},
-  {name:"Elevação lateral na máquina",s:5,r:"10–15",L:1,T:1,D:1,k:2,note:"Descanso de 45 s."},
-  {name:"Crucifixo inverso na máquina",s:3,r:"12–20",T:1,D:1,k:4,note:"Descanso de 45 s."},
-  {name:"Encolhimento com halteres",s:2,r:"10–15",k:9,note:"Trapézio. Sobe reto, segura 1 s em cima e desce devagar, sem girar o ombro. Descanso de 45 s."},
-  {name:"Rosca inclinada com halteres",tag:"bi-set",s:3,r:"8–12",k:5,note:"Banco a 45°, braço solto para trás. É a rosca que mais estica o bíceps. Bi-set com o próximo, no mesmo banco. Descanso de 60 s depois da dupla."},
-  {name:"Tríceps acima da cabeça com halter",tag:"bi-set",s:3,r:"8–12",k:10,note:"Sentado no mesmo banco, um halter nas duas mãos. Desce atrás da cabeça até esticar o tríceps."}]},
- qui:{name:"Superior 3",focus:"largura das costas",pre:"Corrida leve na esteira",pd:"Ritmo de conversa, inclinação de 1%, passada curta. Sem tiros.",warm:"trunk",items:[
-  {name:"Barra fixa só com o peso do corpo",s:3,r:"máximo",L:1,k:1,note:"Deixe 1 repetição sobrando. Descanso de 90 s."},
-  {name:"Supino inclinado na máquina",s:3,r:"8–12",T:1,k:3,note:"Descanso de 75 s."},
-  {name:"Remada baixa no cabo, pegada neutra",s:3,r:"10–12",L:1,T:1,k:4,note:"Descanso de 60 s."},
-  {name:"Pullover no cabo",s:2,r:"12–15",L:1,T:1,k:5,note:"Descanso de 45 s."},
-  {name:"Elevação lateral no cabo",s:4,r:"12–15",L:1,T:1,k:7,note:"Descanso de 45 s."},
-  {name:"Paralelas",s:2,r:"8–12",k:6,note:"Tronco levemente inclinado para frente. Descanso de 60 s."},
-  {name:"Rosca inversa com barra W",s:2,r:"12–15",T:1,k:8,note:"Palma virada para baixo: bíceps e antebraço juntos. Descanso de 45 s."}]},
- sex:{name:"Pernas B",focus:"posterior e glúteo",pre:"Bike leve",pd:"Ritmo de conversa. Carga baixa e giro alto, para não cansar a perna antes do treino.",warm:"bike",items:[
-  {name:"Stiff com barra",s:3,r:"6–10",J:1,k:1,note:"Descida de 3 s. Também é o melhor exercício de flexibilidade. Descanso de 90 s."},
-  {name:"Hip thrust",s:3,r:"8–12",J:1,k:2,note:"Descanso de 90 s."},
-  {name:"Cadeira flexora sentada",s:3,r:"10–12",T:1,k:3,note:"Descanso de 60 s."},
-  {name:"Hack ou leg press",s:3,r:"10–15",J:1,k:4,note:"Descanso de 75 s."},
-  {name:"Panturrilha sentado",s:3,r:"12–15",T:1,k:5,note:"Descanso de 45 s."},
-  {name:"Elevação de pernas pendurado",s:3,r:"10–15",k:6,note:"Descanso de 45 s."}]}
+ push1:{name:"Push 1",focus:"peito pesado",c:RUN,items:[
+  {name:"Supino inclinado com halteres, banco a 30°",s:4,r:"6–10",k:1,o:"seg:2",note:"Descanso de 90 s."},
+  {name:"Desenvolvimento na máquina",s:3,r:"6–10",k:2,o:"qua:1",note:"Descanso de 90 s."},
+  {name:"Crucifixo na máquina",s:2,r:"10–15",T:1,k:3,note:"Abre até sentir o peito esticar, sem dor no ombro. Descanso de 60 s."},
+  {name:"Elevação lateral na máquina",s:4,r:"10–15",T:1,k:4,o:"seg:5",note:"Descanso de 45 s."},
+  {name:"Tríceps acima da cabeça no cabo",s:3,r:"10–15",T:1,k:5,o:"seg:6",note:"Descanso de 45 s."}]},
+ pull1:{name:"Pull 1",focus:"largura das costas",c:RUN,items:[
+  {name:"Barra fixa com carga",s:4,r:"5–7",k:1,o:"seg:1",note:"Descanso de 90 s. Quando fizer 4 × 7, sobe 1,25–2,5 kg no cinto."},
+  {name:"Remada na máquina com apoio no peito",s:4,r:"8–10",k:2,o:"seg:3",note:"Descanso de 75 s."},
+  {name:"Pullover no cabo",s:2,r:"12–15",T:1,k:3,o:"qui:5",note:"Descanso de 45 s."},
+  {name:"Elevação lateral no cabo",s:3,r:"12–15",T:1,k:4,o:"qui:7",note:"Descanso de 45 s."},
+  {name:"Crucifixo inverso na máquina",s:3,r:"12–20",T:1,k:5,o:"qua:4",note:"Parte de trás do ombro. Descanso de 45 s."},
+  {name:"Rosca inclinada com halteres",s:3,r:"8–12",T:1,k:6,o:"qua:5",note:"Banco a 45°, braço solto para trás. Descanso de 60 s."}]},
+ legs1:{name:"Legs 1",focus:"quadríceps",c:BIKE,items:[
+  {name:"Leg press",tag:"bi-set",s:4,r:"6–10",J:1,k:1,o:"ter:1",note:"Sem travar o joelho. Bi-set com o próximo, sem sair do aparelho. Descanso de 90 s depois da dupla."},
+  {name:"Panturrilha no leg press",tag:"bi-set",s:4,r:"10–15",k:2,o:"ter:7",note:"No mesmo aparelho, só a ponta dos pés na plataforma. Joelho quase esticado, sem travar. Pausa de 1 s embaixo."},
+  {name:"Cadeira extensora",s:3,r:"10–15",J:1,k:3,o:"ter:3",note:"Comece pela perna lesionada. Não trave no final. Descanso de 60 s."},
+  {name:"Cadeira flexora sentada",s:3,r:"8–12",T:1,k:4,o:"ter:4",note:"Descanso de 60 s."},
+  {name:"Búlgaro no Smith",s:2,r:"8–10 por perna",J:1,k:5,o:"ter:2",note:"Só se o joelho estiver estável. Senão, leg press com uma perna. Descanso de 60 s."},
+  {name:"Abdominal no cabo",s:3,r:"10–15",T:1,k:6,o:"ter:6",note:"Descanso de 45 s."}]},
+ push2:{name:"Push 2",focus:"ombro lateral",c:RUN,items:[
+  {name:"Elevação lateral na máquina",s:5,r:"10–15",T:1,k:1,o:"qua:2",note:"Primeiro do dia, com o ombro descansado: é a sua prioridade. Descanso de 45 s."},
+  {name:"Supino inclinado na máquina",s:3,r:"8–12",k:2,o:"qui:3",note:"Descanso de 75 s."},
+  {name:"Paralelas",s:3,r:"8–12",k:3,o:"qui:6",note:"Tronco levemente inclinado para frente. Descanso de 75 s."},
+  {name:"Tríceps acima da cabeça com halter",s:3,r:"8–12",k:4,o:"qua:10",note:"Sentado, um halter nas duas mãos. Desce atrás da cabeça até esticar o tríceps. Descanso de 60 s."},
+  {name:"Tríceps na polia com corda",s:2,r:"12–15",T:1,k:5,note:"Cotovelo parado ao lado do corpo. Descanso de 45 s."}]},
+ pull2:{name:"Pull 2",focus:"costas e braços",c:RUN,items:[
+  {name:"Barra fixa só com o peso do corpo",s:3,r:"máximo",k:1,f:"reps",note:"Deixe 1 repetição sobrando e anote quantas fez na primeira série. Descanso de 90 s."},
+  {name:"Remada baixa no cabo, pegada neutra",s:3,r:"10–12",k:2,o:"qui:4",note:"Descanso de 60 s."},
+  {name:"Puxada na frente",s:2,r:"10–12",T:1,k:3,o:"qua:8",note:"Pegada que não incomoda o ombro. Puxa com o cotovelo, não com a mão. Descanso de 60 s."},
+  {name:"Elevação lateral no cabo",s:3,r:"12–15",T:1,k:4,o:"qui:7",note:"Descanso de 45 s."},
+  {name:"Rosca martelo na corda",s:3,r:"10–15",T:1,k:5,o:"seg:7",note:"No mesmo cabo, com a corda. Pega bíceps e antebraço. Descanso de 45 s."},
+  {name:"Crucifixo inverso na máquina",s:2,r:"12–20",T:1,k:6,o:"qua:4",note:"Descanso de 45 s."},
+  {name:"Encolhimento com halteres",s:2,r:"10–15",k:7,o:"qua:9",note:"Trapézio. Sobe reto, segura 1 s em cima e desce devagar, sem girar o ombro. Descanso de 45 s."}]},
+ legs2:{name:"Legs 2",focus:"posterior e glúteo",c:BIKE,items:[
+  {name:"Stiff com barra",s:3,r:"6–10",J:1,k:1,o:"sex:1",note:"Descida de 3 s. Descanso de 90 s."},
+  {name:"Hip thrust",s:3,r:"8–12",J:1,k:2,o:"sex:2",note:"Descanso de 90 s."},
+  {name:"Cadeira flexora sentada",s:3,r:"10–12",T:1,k:3,o:"sex:3",note:"Descanso de 60 s."},
+  {name:"Hack ou leg press",s:3,r:"10–15",J:1,k:4,o:"sex:4",note:"Descanso de 75 s."},
+  {name:"Panturrilha sentado",s:3,r:"12–15",T:1,k:5,o:"sex:5",note:"Descanso de 45 s."},
+  {name:"Elevação de pernas pendurado",s:3,r:"10–15",k:6,o:"sex:6",note:"Descanso de 45 s."}]},
+ leve:{name:"Leve",focus:"abdômen e mobilidade",c:RUN,dur:"50–55 min",items:[
+  {name:"Abdominal declinado com anilha",s:3,r:"10–15",k:13,o:"sab:13",note:"Parte de cima do abdômen. Enrola a coluna, não só sobe o tronco. Desce até esticar o abdômen."},
+  {name:"Abdominal reverso no banco",s:3,r:"10–15",k:14,o:"sab:14",note:"Parte de baixo. Joelhos dobrados, tira o quadril do banco e traz em direção ao peito. Desce devagar."},
+  {name:"Abdominal bicicleta, lento",s:3,r:"12 cada lado",k:15,o:"sab:15",note:"Laterais (oblíquos). Ombro em direção ao joelho oposto, 1 s parado em cada lado. Deitado: o joelho não gira com carga."}]}
 };
-var SAB=[
- {name:"Abdominal declinado com anilha",s:3,r:"10–15",T:1,k:13,note:"Parte de cima do abdômen. Enrola a coluna, não só sobe o tronco. Desce até esticar o abdômen."},
- {name:"Abdominal reverso no banco",s:3,r:"10–15",k:14,note:"Parte de baixo. Joelhos dobrados, tira o quadril do banco e traz em direção ao peito. Desce devagar."},
- {name:"Abdominal bicicleta, lento",s:3,r:"12 cada lado",k:15,note:"Laterais (oblíquos). Ombro em direção ao joelho oposto, 1 s parado em cada lado. Deitado: o joelho não gira com carga."}
-];
-var TESTE={name:"Teste: barra máxima",tag:"teste",s:1,r:"máximo",k:16,f:"reps",note:"Primeiro do dia. 1 série com o peso do corpo, até não sair mais nenhuma, subindo até o queixo passar da barra. Anota as repetições: na S8 você refaz e compara com a S2."};
 var FLEX=[
  {name:"Posterior de coxa deitado, com faixa ou toalha",s:2,r:"30 s cada perna"},
  {name:"Flexor do quadril, ajoelhado",s:1,r:"30 s cada lado"},
@@ -380,7 +371,8 @@ var FLEX=[
  {name:"Pendurado na barra (dorsal e ombro)",s:1,r:"30 s"},
  {name:"Extensão do joelho com calcanhar apoiado, perna relaxada",s:1,r:"1 min",note:"Para chegar à cirurgia com o joelho esticando por completo."}
 ];
-var VOL=[["Ombro lateral","~19",19],["Costas","~18",18],["Peito","~10",10],["Bíceps","11–13",13],["Tríceps","10–12",12],["Quadríceps","9–12",12],["Posterior de coxa","10–13",13]];
+/* séries diretas por semana, somadas dos treinos acima */
+var VOL=[["Costas",18],["Ombro lateral",15],["Peito",12],["Quadríceps",12],["Posterior de coxa",9],["Tríceps",8],["Bíceps",6],["Ombro de trás",5]];
 
 /* ---------- exercícios que mudaram de treino levam as cargas junto (copia uma vez, nada é apagado) ---------- */
 if(!sget("b1:mig17")){
@@ -390,18 +382,9 @@ if(!sget("b1:mig17")){
   sset("b1:mig17","1");
 }
 
-/* ---------- ciclo novo: tira as marcações do ciclo anterior uma vez só; guarda cópia em "old1:" e mantém as cargas ---------- */
-if(!sget("b1:reset19")){
-  try{
-    var rk=[];for(var ri=0;ri<localStorage.length;ri++){var rn=localStorage.key(ri);if(rn&&(/^b1:s\d+:.*(:done|:ok|:c\d+)$/.test(rn)||rn==="b1:week"||rn==="b1:timer"))rk.push(rn)}
-    rk.forEach(function(k){localStorage.setItem("old1:"+k,localStorage.getItem(k));localStorage.removeItem(k)});
-    sset("b1:reset19","1");
-  }catch(e){}
-}
-
 /* ---------- estado ---------- */
 var week=1;
-try{var sw=parseInt(sget("b1:week"),10);if(sw>=1&&sw<=8)week=sw}catch(e){}
+try{var sw=parseInt(sget("b2:week"),10);if(sw>=1)week=sw}catch(e){}
 var noHash=!location.hash||location.hash==="#";
 var cur="visao";
 var openDone=false;
@@ -409,21 +392,20 @@ var fromDay=null;
 
 function $(id){return document.getElementById(id)}
 function pad(n){return n<10?"0"+n:""+n}
-function key(w,day,n,part){return "b1:s"+w+":"+day+":"+n+":"+part}
-function setsFor(it,w){
-  var n=it.s;
-  if(w===5)n=Math.ceil(n/2);
-  else if((w===6||w===7)&&it.L)n=n+1;
-  return n;
+function key(w,day,n,part){return "b2:s"+w+":"+day+":"+n+":"+part}
+function isLight(w){return sget("b2:s"+w+":light")==="1"}
+function setsFor(it,w){return isLight(w)?Math.ceil(it.s/2):it.s}
+function maxWeek(){return Math.max(week,parseInt(sget("b2:max"),10)||1)}
+/* última carga anotada: semanas anteriores deste bloco; se não houver, a do bloco 1 */
+function lastLoad(w,day,n,from){
+  var v;
+  for(var i=w-1;i>=1;i--){v=sget(key(i,day,n,"kg"));if(v)return {v:v,lab:"S"+i}}
+  if(from)for(var j=8;j>=1;j--){v=sget("b1:s"+j+":"+from+":kg");if(v)return {v:v,lab:"Antes"}}
+  return null;
 }
-function tirosFor(w){
-  var t={1:2,2:2,3:2,4:3,5:1,6:3,7:3,8:3};
-  return {n:t[w]};
-}
-function tecnicaOn(w){return w===4||w===7||w===8}
-function doneKey(w,day){return "b1:s"+w+":"+day+":done"}
+function doneKey(w,day){return "b2:s"+w+":"+day+":done"}
 function isDone(w,day){return !!sget(doneKey(w,day))}
-function getTimer(){try{var t=JSON.parse(sget("b1:timer")||"null");return t&&t.start?t:null}catch(e){return null}}
+function getTimer(){try{var t=JSON.parse(sget("b2:timer")||"null");return t&&t.start?t:null}catch(e){return null}}
 function fmt(ms){var t=Math.max(0,Math.floor(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return h?h+":"+pad(m)+":"+pad(x):pad(m)+":"+pad(x)}
 function durTxt(v){var m=parseInt(v,10);return m>0?(m>=60?Math.floor(m/60)+" h "+pad(m%60)+" min":m+" min"):""}
 
@@ -447,11 +429,11 @@ function exCheck(w,day,n,oldCount,name){
   if(!on&&oldCount){on=true;for(var i=1;i<=oldCount;i++)if(sget(key(w,day,n,"c"+i))!=="1"){on=false;break}}
   return '<label class="xk"><input type="checkbox" data-k="'+k+'" aria-label="Exercício feito: '+String(name).replace(/"/g,"")+'"'+(on?" checked":"")+'><span aria-hidden="true">feito<i class="sw"></i></span></label>';
 }
-function kgField(prefixId,w,day,n,name,unit){
+function kgField(prefixId,w,day,n,name,unit,from){
   var u=unit||"kg",uLab=u==="kg"?"Carga em kg":(u==="min"?"Tempo em minutos":"Repetições");
   var v=sget(key(w,day,n,"kg"))||"";
-  var prev=w>1?(sget(key(w-1,day,n,"kg"))||"").replace(/["<>&]/g,""):"";
-  return '<label class="kg" for="kg-'+prefixId+'">'+u+' <input type="text" inputmode="decimal" autocomplete="off" maxlength="7" id="kg-'+prefixId+'" data-k="'+key(w,day,n,"kg")+'" value="'+v.replace(/"/g,"")+'"'+(prev?' placeholder="'+prev+'"':'')+' aria-label="'+uLab+': '+name.replace(/"/g,"")+(prev?'. Semana anterior: '+prev+' '+u:'')+'">'+(prev?'<span class="prevkg">S'+(w-1)+': '+prev+' '+u+'</span>':'')+'</label>';
+  var last=lastLoad(w,day,n,from),prev=last?last.v.replace(/["<>&]/g,""):"";
+  return '<label class="kg" for="kg-'+prefixId+'">'+u+' <input type="text" inputmode="decimal" autocomplete="off" maxlength="7" id="kg-'+prefixId+'" data-k="'+key(w,day,n,"kg")+'" value="'+v.replace(/"/g,"")+'"'+(prev?' placeholder="'+prev+'"':'')+' aria-label="'+uLab+': '+name.replace(/"/g,"")+(prev?'. Última anotada: '+prev+' '+u:'')+'">'+(prev?'<span class="prevkg">'+last.lab+': '+prev+' '+u+'</span>':'')+'</label>';
 }
 function exercise(it,idx,w,day,useWeek){
   var wk=useWeek?w:0;
@@ -459,18 +441,13 @@ function exercise(it,idx,w,day,useWeek){
   if(!useWeek)count=it.s;
   var pid=(useWeek?"s"+w:"s0")+"-"+day+"-"+n;
   var tags="";
-  if(useWeek){
-    if((w===6||w===7)&&it.L)tags+='<span class="tag plus">+1 série</span>';
-    if(tecnicaOn(w)&&it.D)tags+='<span class="tag">drop triplo</span>';
-    else if(tecnicaOn(w)&&it.T)tags+='<span class="tag">técnica</span>';
-  }
+  if(useWeek&&it.T&&!isLight(w))tags+='<span class="tag">última até a falha</span>';
   if(it.J)tags+='<span class="tag knee">joelho: sobram 2 sempre</span>';
   if(it.tag)tags+='<span class="tag">'+it.tag+'</span>';
   var h='<article class="ex"><div class="ex-head"><span class="no">'+pad(shown)+'</span><h3 class="nm">'+up(it.name)+'</h3></div>';
   h+=setsLine(count,it.r)+'<div class="ex-meta">'+tags+'</div>';
   if(it.note)h+='<p class="note">'+it.note+'</p>';
-  if(useWeek&&tecnicaOn(w)&&it.D)h+='<p class="note"><b class="gold">Drop triplo na última série:</b> vai até falhar, tira 10–20% da carga e continua até falhar de novo. Repete 3 vezes, sem descanso.</p>';
-  h+='<div class="log">'+(day==="flex"?'':kgField(pid,wk,day,n,it.name,it.f))+exCheck(wk,day,n,count,it.name)+'</div></article>';
+  h+='<div class="log">'+(day==="flex"?'':kgField(pid,wk,day,n,it.name,it.f,it.o))+exCheck(wk,day,n,count,it.name)+'</div></article>';
   return h;
 }
 function feitoBlock(day){
@@ -484,14 +461,9 @@ function clearBlock(day,label){
   '<div class="row"><button type="button" class="btn sm" data-act="yes" data-day="'+day+'">Sim, limpar</button><button type="button" class="btn ghost sm" data-act="no">Cancelar</button></div></div></div>';
 }
 function banner(w){
-  var W=WEEKS[w-1],p="";
-  if(w===5)p+='<span class="tag">metade das séries</span>';
-  if(w===6||w===7)p+='<span class="tag">+1 série: ombro lateral e costas</span>';
-  if(tecnicaOn(w))p+='<span class="tag">técnica nos isolados de máquina e cabo</span>';
-  if(w===8)p+='<span class="tag">falha nos isolados</span>';
-  var extra=w===4?"Técnica só na última série dos isolados.":(w===8?"Depois desta semana: 1 semana leve (metade das séries, sobrando 3) e só então o próximo programa. Refaça o teste de barra no Superior 3.":(W.t&&w!==8&&w!==4?W.t:""));
-  return '<section class="banner"><h2>Semana '+w+' de 8 · '+W.f+'</h2>'+
-   '<p class="int">Intensidade: '+W.i+'</p>'+(p?'<div class="pills">'+p+'</div>':'')+(extra?'<p class="small">'+extra+'</p>':'')+'</section>';
+  var L=isLight(w);
+  return '<section class="banner"><h2>Semana '+w+(L?' · leve':'')+'</h2>'+
+   '<p class="int">'+(L?'Mesma carga, sobram 3 em tudo.':'Sobra 1 repetição em cada série.')+'</p>'+(L?'<div class="pills"><span class="tag">metade das séries</span></div>':'')+'</section>';
 }
 function warmup(kind){
   var t=kind==="trunk"?"2 × 15 de rotação externa no cabo, logo depois da corrida.":"A bike já aqueceu. Faça 1 série leve do primeiro exercício.";
@@ -511,44 +483,37 @@ function dayHead(day,i,sub){
 
 /* ---------- visão ---------- */
 var vtab="dias";
-var DUR={sab:"50–55 min",dom:"40–50 min"};
-function todayKey(){var map=["dom","seg","ter","qua","qui","sex","sab"];return map[new Date().getDay()]}
 function up(t){return String(t).replace(/(^|\s)([ABW]|Smith)(?=\s|$)/g,'$1<span class="up">$2</span>')}
-function dayName(k){var d=DAYS[k];return d?d.name:(k==="sab"?"Leve: abdômen":"Leve: tiros")}
+function dayName(k){return DAYS[k].name}
 function viewVisao(){
   var h='';
-  var tk=todayKey();
   var pick='';
-  for(var k=1;k<=8;k++)pick+='<button type="button" class="wkp" data-week="'+k+'" aria-pressed="'+(week===k)+'" aria-label="Semana '+k+', '+WEEKS[k-1].f+'"><b>S'+k+'</b><span>'+WEEKS[k-1].f.replace("Intensificação","Intensif.")+'</span></button>';
+  var L=isLight(week);
+  for(var k=1,mx=maxWeek()+1;k<=mx;k++){var st=k===week?"atual":(isLight(k)?"leve":(k===mx?"próxima":"ver"));pick+='<button type="button" class="wkp" data-week="'+k+'" aria-pressed="'+(week===k)+'" aria-label="Semana '+k+', '+st+'"><b>S'+k+'</b><span>'+st+'</span></button>'}
   h+='<section class="intro"><div class="wkrow">'+
-   '<button type="button" class="pillbtn" data-act="pick" aria-expanded="false" aria-controls="wkpick">Semana '+week+' · '+WEEKS[week-1].f+'<svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>'+
+   '<button type="button" class="pillbtn" data-act="pick" aria-expanded="false" aria-controls="wkpick">Semana '+week+(L?' · leve':'')+'<svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>'+
    '<svg class="hand" viewBox="0 0 92 40" preserveAspectRatio="xMinYMid meet" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="2.3" d="M86 7C81 19 68 29.5 52 31C36.5 32.6 24 28 9.5 22.2"/><path stroke-width="1" d="M84.5 10.5C77 22 66 28.6 53 30.4"/><path stroke-width="2.4" d="M18.5 18.2C14.6 20.3 11.4 21 7.6 21.6C10.8 24.6 13 27.6 15.2 32"/></svg></div>'+
    '<div class="wkpick" id="wkpick" hidden>'+pick+'</div>'+
-   '<p class="facts"><span><b>7x</b> por semana</span><i aria-hidden="true">/</i><span><b>8</b> semanas</span><i aria-hidden="true">/</i><span><b>65 min</b> com a corrida</span></p></section>';
+   '<p class="facts"><span><b>6</b> de musculação</span><i aria-hidden="true">/</i><span><b>1</b> leve</span><i aria-hidden="true">/</i><span><b>65 min</b> com a corrida</span></p></section>';
   h+='<div class="vtabs" role="group" aria-label="Visão"><button type="button" data-vt="geral" aria-pressed="'+(vtab==="geral")+'">Visão geral</button><button type="button" data-vt="dias" aria-pressed="'+(vtab==="dias")+'">Dias</button></div>';
   h+='<div class="days">';
     DAYKEYS.forEach(function(k){
-      var d=DAYS[k],focus=d?d.focus:(k==="sab"?"Corrida leve, abdômen e mobilidade":"Corrida leve e tiros na bike"),dur=d?"65 min":DUR[k];
+      var d=DAYS[k],focus=d.focus,dur=d.dur||"65 min";
       var ok=isDone(week,k),num=pad(DAYKEYS.indexOf(k)+1),dt=ok?durTxt(sget(doneKey(week,k))):"";
       h+='<a class="drow'+(ok?' isdone':'')+'" href="#'+k+'"><span class="num">'+num+'</span><span class="dt"><span class="dn">'+up(dayName(k))+'</span><span class="dm">'+(dt?'Feito em '+dt:dur)+' · '+focus+'</span></span>'+(ok?'<span class="sw on" role="img" aria-label="Feito"></span>':'<span></span>')+'</a>';
     });
     h+='</div>';
-  h+='<div class="more"><a class="mrow" href="#flex"><b>Flexibilidade</b><span>5 min no fim de todo treino</span></a><a class="mrow" href="#regras"><b>Regras</b><span>Progressão, descanso, técnica, joelho</span></a></div>';
+  h+='<div class="more"><a class="mrow" href="#flex"><b>Flexibilidade</b><span>5 min no fim de todo treino</span></a><a class="mrow" href="#regras"><b>Regras</b><span>Progressão, semana leve, descanso, joelho</span></a>'+
+   '<button type="button" class="mrow" data-act="light" aria-pressed="'+L+'"><b>Semana leve</b><span>'+(L?'Ligada: metade das séries':'Só quando a carga travar')+'</span><i class="sw'+(L?' on':'')+'" aria-hidden="true"></i></button></div>';
   if(vtab==="geral"){
-  h+='<section class="sect" id="periodo"><h2><span class="dim">Oito semanas,</span> quatro fases</h2>'+
-   '<p class="lead">"Sobram X" quer dizer quantas repetições ainda caberiam antes da falha. Toque numa semana para usá-la.</p></section>';
-  h+='<div class="phases">';
-  WEEKS.forEach(function(W,i){
-    h+='<button type="button" class="ph" data-week="'+(i+1)+'" aria-pressed="'+(week===i+1)+'"><span class="s">S'+(i+1)+'</span><span class="f">'+W.f+'</span><span class="i">'+W.i+'</span>'+(W.t?'<span class="t">'+W.t+'</span>':'')+'</button>';
-  });
-  h+='</div>';
-  h+='<p class="small">Técnica, só em máquina e cabo. Veja como fazer em <a class="gold" href="#regras">Regras</a>.</p>';
+  h+='<section class="sect" id="periodo"><h2><span class="dim">Mesmo treino,</span> mais carga</h2>'+
+   '<p class="lead">O treino não muda de uma semana para a outra. O que muda é a carga: bateu o topo da faixa em todas as séries, sobe na semana seguinte. Travou por 2 semanas em vários exercícios, faça uma semana leve.</p></section>';
   h+='<section class="sect"><h2><span class="dim">Séries por semana</span> em cada grupo</h2></section>';
   h+='<div class="vol">';
   VOL.forEach(function(v){
-    h+='<div class="vrow"><span class="g">'+v[0]+'</span><span class="v">'+v[1]+'</span><div class="track"><div class="band"></div><div class="fill" style="width:'+(v[2]/20*100)+'%"></div></div></div>';
+    h+='<div class="vrow"><span class="g">'+v[0]+'</span><span class="v">'+v[1]+'</span><div class="track"><div class="band"></div><div class="fill" style="width:'+(v[1]/20*100)+'%"></div></div></div>';
   });
-  h+='<div class="scale"><span>0</span><span>10</span><span>20 séries</span></div><p class="small">A faixa destacada, de 10 a 20, é a que a pesquisa indica para quem já treina.</p></div>';
+  h+='<div class="scale"><span>0</span><span>10</span><span>20 séries</span></div><p class="small">A faixa destacada, de 10 a 20, é a que a pesquisa indica para quem já treina. Aqui contam só as séries diretas: bíceps, tríceps e ombro de trás também trabalham nas remadas e nos supinos.</p></div>';
   }
   return h;
 }
@@ -556,35 +521,20 @@ function viewVisao(){
 /* ---------- dias ---------- */
 function viewDay(day){
   var i=DAYKEYS.indexOf(day),h="";
-  var d=DAYS[day];
-  if(d){
-    h+=dayHead(day,i,d)+banner(week)+'<div class="exs">'+preCard(day,20,d.pre,d.pd)+'</div>'+warmup(d.warm)+'<div class="exs">';
-    var list=d.items;
-    if(day==="qui"&&(week===2||week===8)){var b0={};for(var q in list[0])b0[q]=list[0][q];b0.s=2;b0.note="Depois do teste. Deixe 1 repetição sobrando. Descanso de 90 s.";list=[TESTE,b0].concat(list.slice(1))}
-    list.forEach(function(it,ix){h+=exercise(it,ix,week,day,true)});
-    h+=flexCard(day,21,list.length+1,"5 min",FLEXDESC+" Fecha os 45 min.")+'</div>'+feitoBlock(day);
-  }else if(day==="sab"){
-    h+=dayHead(day,i,{name:"Leve",focus:"abdômen e mobilidade"})+banner(week)+'<div class="exs">'+preCard("sab",3,"Corrida leve na esteira","Ritmo de conversa, inclinação de 1%, passada curta. Sem tiros.");
-    var sabList=SAB;
-    sabList.forEach(function(it,ix){h+=exercise(it,ix,week,day,true)});
-    h+=flexCard("sab",2,sabList.length+1,"~20 min","Mobilidade longa: a rotina inteira 4 vezes. "+FLEXDESC)+'</div>'+feitoBlock(day);
-  }else{
-    var T=tirosFor(week);
-    h+=dayHead(day,i,{name:"Leve",focus:"tiros na bike"})+banner(week)+'<div class="exs">'+preCard("dom",2,"Corrida leve na esteira","Ritmo de conversa, inclinação de 1%, passada curta. Sem tiros. Depois, os tiros na bike.")+'</div>';
-    h+='<div class="opt"><div class="t">1 rodada = 4 min</div><span class="tag">Toda semana · só bike</span><div class="d">8 tiros de 20 s no máximo, com 10 s parado entre eles. Entre uma rodada e outra, 3 min pedalando leve.</div></div>';
-    h+='<article class="ex"><div class="tiros">'+T.n+' <span class="dim">'+(T.n===1?"rodada":"rodadas")+'</span></div><div class="ex-meta"><span class="tag">S'+week+' · bike</span></div>'+
-     '<p class="note">S1 a S3: 2 rodadas. S4 em diante: 3. Na S5, semana leve: 1. Antes, 3 min de bike leve; depois, mais 5. Se o joelho incomodar, menos carga na bike e mais giro.</p>'+
-     '<div class="log">'+exCheck(week,"dom",1,T.n,"Rodadas de tiros")+'</div></article>';
-    h+='<div class="exs">'+flexCard("dom",3,2,"5 min",FLEXDESC)+'</div>'+feitoBlock(day);
-  }
+  var d=DAYS[day],lv=day==="leve";
+  h+=dayHead(day,i,d)+banner(week)+'<div class="exs">'+preCard(day,20,d.c.pre,d.c.pd)+'</div>'+(lv?'':warmup(d.c.warm))+'<div class="exs">';
+  d.items.forEach(function(it,ix){h+=exercise(it,ix,week,day,true)});
+  h+=flexCard(day,21,d.items.length+1,lv?"~20 min":"5 min",lv?"Mobilidade longa: a rotina inteira 4 vezes. "+FLEXDESC:FLEXDESC+" Fecha os 45 min.")+'</div>'+feitoBlock(day);
   return h;
 }
 
 /* ---------- regras ---------- */
 function viewRegras(){
   var R=[
-   ["Ordem","Trocou a ordem na semana? Só não faça dois treinos Superior em dias seguidos. Entre eles, perna ou dia leve."],
-   ["Progressão","Bateu o topo da faixa em todas as séries? Sobe a carga na semana seguinte."],
+   ["Ordem","Push, pull, legs, push, pull, legs e leve. Se perder um dia, continue de onde parou. Só não repita o mesmo tipo em dias seguidos."],
+   ["Progressão","Bateu o topo da faixa em todas as séries? Sobe a carga na semana seguinte. Ainda não bateu? Mantém a carga e tenta mais uma repetição."],
+   ["Intensidade","Sobra 1 repetição em cada série. Onde aparece a etiqueta de falha, a última série vai até não sair mais nenhuma."],
+   ["Semana leve","Se a carga ou as repetições travarem por 2 semanas em vários exercícios, ligue a semana leve na tela inicial: metade das séries, mesma carga, sobrando 3."],
    ["Descanso","75 a 90 s nos pesados, 45 a 60 s nos outros. Termine um aparelho antes de ir para o próximo. Bi-set: emenda os dois sem descanso, sempre no mesmo lugar."],
    ["Tempo","15–20 min de corrida leve (bike nos dias de perna) e depois 45 min de treino, com aquecimento e flexibilidade dentro. Terminou, acabou."],
    ["Aquecimento","A corrida ou a bike de antes já aquece. Nos dias de tronco, mais 2 × 15 de rotação externa no cabo. Nos de perna, 1 série leve do primeiro exercício."],
@@ -593,8 +543,7 @@ function viewRegras(){
   ];
   var h='<section class="sect"><h2><span class="dim">Poucas regras,</span> sempre valem</h2></section><div class="rules">';
   R.forEach(function(r,i){h+='<div class="rule-i"><span class="k">'+pad(i+1)+'</span><h3>'+r[0]+'</h3><p>'+r[1]+'</p></div>'});
-  h+='<div class="rule-i"><span class="k">08</span><h3>Técnica</h3><p>Só em máquina e cabo. Escolha uma das duas.</p><ul><li><b class="gold">Parciais no alongado.</b> Ao falhar, faça mais 5–8 meias repetições na parte em que o músculo está esticado.</li><li><b class="gold">Drop set.</b> Tire 25% da carga e continue até falhar.</li></ul></div>';
-  h+='<div class="rule-i"><span class="k">09</span><h3><span class="tag knee">Joelho</span></h3><ul><li>Nos pesados de perna, sempre sobram pelo menos 2 repetições, em todas as semanas.</li><li>Nada de salto, giro ou mudança de direção.</li><li>Corrida só leve e na esteira: ritmo de conversa, passada curta, sem tiros. Se o joelho falsear durante a corrida, para e termina em caminhada inclinada.</li><li>Se o joelho falsear, inchar ou doer mais no dia seguinte, reduza 20% da carga.</li><li>Mostre esta parte ao ortopedista ou fisioterapeuta.</li><li>Quando o joelho for operado, perna e aeróbico mudam.</li></ul></div>';
+  h+='<div class="rule-i"><span class="k">10</span><h3><span class="tag knee">Joelho</span></h3><ul><li>Nos exercícios com a etiqueta do joelho, sempre sobram pelo menos 2 repetições.</li><li>Nada de salto, giro ou mudança de direção.</li><li>Corrida só leve e na esteira: ritmo de conversa, passada curta, sem tiros. Se o joelho falsear durante a corrida, para e termina em caminhada inclinada.</li><li>Se o joelho falsear, inchar ou doer mais no dia seguinte, reduza 20% da carga.</li><li>Mostre esta parte ao ortopedista ou fisioterapeuta.</li><li>Quando o joelho for operado, perna e aeróbico mudam.</li></ul></div>';
   h+='</div>';
   return h;
 }
@@ -692,15 +641,6 @@ TABS.forEach(function(t){
   var p=document.createElement("section");p.className="panel";p.id="p-"+t[0];p.hidden=true;main.appendChild(p);panels[t[0]]=p;
   var a=document.createElement("a");a.className="tab";a.href="#"+t[0];a.textContent=t[1];a.setAttribute("data-t",t[0]);$("tabs").appendChild(a);
 });
-var wks=$("wks");
-for(var i=1;i<=8;i++){var b=document.createElement("button");b.type="button";b.className="wk";b.setAttribute("data-w",i);b.id="wk-"+i;b.textContent="S"+i;b.setAttribute("aria-label","Semana "+i);wks.appendChild(b)}
-
-function renderWeekBar(){
-  var btns=wks.children;
-  for(var i=0;i<btns.length;i++)btns[i].setAttribute("aria-pressed",(i+1===week)?"true":"false");
-  var W=WEEKS[week-1];
-  $("wkline").innerHTML='<b>S'+week+'</b> · '+W.f+' · '+W.i;
-}
 function renderPanel(id){
   var h="";
   if(id==="visao")h=viewVisao();
@@ -726,8 +666,6 @@ function show(id,animate){
     if(tabs[i].getAttribute("data-t")===id){tabs[i].setAttribute("aria-current","page");act=tabs[i]}else tabs[i].removeAttribute("aria-current");
   }
   if(act){var c=$("tabs");c.scrollLeft=act.offsetLeft-(c.clientWidth-act.offsetWidth)/2}
-  $("weekrow").hidden=DAYKEYS.indexOf(id)<0;
-  renderWeekBar();
   document.body.setAttribute("data-t",id);
   document.body.setAttribute("data-day",id!=="visao"?"1":"0");
   var cta=$("cta");cta.hidden=id!=="visao";
@@ -766,7 +704,7 @@ window.addEventListener("hashchange",function(){route()});
 
 function setWeek(w){
   week=w;
-  try{sset("b1:week",String(w))}catch(e){}
+  sset("b2:week",String(w));sset("b2:max",String(maxWeek()));
   show(cur,false);
 }
 
@@ -774,22 +712,22 @@ function setWeek(w){
 document.addEventListener("click",function(e){
   var t=e.target.closest?e.target.closest("button,a"):null;
   if(!t)return;
-  if(t.hasAttribute("data-w")){setWeek(parseInt(t.getAttribute("data-w"),10));return}
   if(t.hasAttribute("data-vt")){vtab=t.getAttribute("data-vt");show(cur,false);var sc=t.getAttribute("data-scroll");if(sc){var el=$(sc);if(el)el.scrollIntoView()}return}
   if(t.hasAttribute("data-week")){setWeek(parseInt(t.getAttribute("data-week"),10));return}
   var act=t.getAttribute("data-act");
-  if(act==="start"){sset("b1:timer",JSON.stringify({day:cur,week:week,start:Date.now()}));renderDock();return}
+  if(act==="start"){sset("b2:timer",JSON.stringify({day:cur,week:week,start:Date.now()}));renderDock();return}
   if(act==="done"){
     var dd=t.getAttribute("data-day"),tm2=getTimer(),mins="0";
-    if(tm2&&tm2.day===dd&&tm2.week===week){mins=String(Math.max(1,Math.round((Date.now()-tm2.start)/60000)));sdel("b1:timer")}
+    if(tm2&&tm2.day===dd&&tm2.week===week){mins=String(Math.max(1,Math.round((Date.now()-tm2.start)/60000)));sdel("b2:timer")}
     sset(doneKey(week,dd),mins);burn();show(cur,false);window.scrollTo(0,document.body.scrollHeight);return}
   if(act==="undone"){sdel(doneKey(week,t.getAttribute("data-day")));show(cur,false);return}
+  if(act==="light"){var lk="b2:s"+week+":light";if(isLight(week))sdel(lk);else sset(lk,"1");show(cur,false);var lb=document.querySelector("[data-act=light]");if(lb)lb.focus();return}
   if(act==="pick"){var pk=$("wkpick"),op=pk.hidden;pk.hidden=!op;t.setAttribute("aria-expanded",String(op));return}
   if(act==="ask"){var c=t.parentNode.querySelector(".confirm");c.hidden=false;var y=c.querySelector("[data-act=yes]");y.focus();return}
   if(act==="no"){var c2=t.closest(".confirm");c2.hidden=true;c2.parentNode.querySelector("[data-act=ask]").focus();return}
   if(act==="yes"){
     var day=t.getAttribute("data-day");
-    sclear("b1:s"+(day==="flex"?0:week)+":"+day+":");
+    sclear("b2:s"+(day==="flex"?0:week)+":"+day+":");
     show(cur,false);
     return;
   }
